@@ -28,6 +28,7 @@ function getHelpMessage() {
     .setThumbnail('https://apprecs.org/ios/images/app-icons/256/a7/553453991.jpg')
     .addFields(
       { name: '`!ogp <n°> <lang> <Nom du joueur>`', value: 'Affiche les planètes d\'un joueur\n​' },
+      { name: '`!ogp <n°> <lang> <joueur> vs <joueur>`', value: 'Compare deux joueurs côte à côte\n​' },
       { name: '`!ogpos <n°> <lang> <pos> [joueur | [TAG]]`', value: 'Alliés les plus proches d\'une position (sans nom : alliés du propriétaire)\n​' },
       { name: '`!ogc <M|C|D> <60/40> <2:1.5:1> <nombre>`', value: 'Commerce de ressources\n​' },
       { name: '`!ogs <n°> <lang>`', value: 'Affiche les informations d\'un serveur\n​' },

@@ -23,6 +23,7 @@ All commands are triggered by a prefix in any channel the bot can read.
 | Command | Description | Example |
 | --- | --- | --- |
 | `!ogp <n°> <lang> <player name>` | Show a player's planets (with moons) and points. | `!ogp 176 fr Darth Vader` |
+| `!ogp <n°> <lang> <player> vs <player>` | Compare two players side by side: points, then planets aligned galaxy by galaxy (`\|` also works as a separator). | `!ogp 282 fr Rolljee vs "Darth Vader"` |
 | `!ogpos <n°> <lang> <galaxy:system:position> [player \| [TAG]]` | Nearest allies to a position: one line per member (closest planet or moon), vacation/inactive/banned skipped. Without a name, uses the alliance of whoever owns the position; a player name uses that player's alliance; `[TAG]` (or an alliance name) targets an alliance directly. Positions come from `universe.xml`, refreshed weekly by Gameforge. | `!ogpos 282 fr 2:6:15 Rolljee` |
 | `!ogc <M\|C\|D> <p1/p2> <rate> <amount>` | Trade calculator. Resource to sell (Metal/Crystal/Deut), split percentages of the two other resources, exchange `rate` as `metal:crystal:deut`, and the amount. | `!ogc M 60/40 2:1.5:1 20000000` |
 | `!ogs <n°> <lang>` | Show a server's settings (speeds, debris factor, galaxies…). | `!ogs 176 fr` |
