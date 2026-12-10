@@ -1,12 +1,24 @@
 import unionBy from 'lodash/unionBy.js';
 import parser from 'xml2js';
 
-export async function getplayerIdByname(universe, lang, playerName) {
+export async function fetchPlayers(universe, lang) {
   const url = `https://s${universe}-${lang}.ogame.gameforge.com/api/players.xml`;
   const response = await fetch(url);
   const xml = await response.text();
   const result = await parser.parseStringPromise(xml);
-  const players = result.players.player;
+  return result.players.player ?? [];
+}
+
+export async function fetchUniversePlanets(universe, lang) {
+  const url = `https://s${universe}-${lang}.ogame.gameforge.com/api/universe.xml`;
+  const response = await fetch(url);
+  const xml = await response.text();
+  const result = await parser.parseStringPromise(xml);
+  return result.universe.planet ?? [];
+}
+
+export async function getplayerIdByname(universe, lang, playerName) {
+  const players = await fetchPlayers(universe, lang);
   return players.find(player => player.$.name === playerName);
 }
 
@@ -20,11 +32,7 @@ export async function getPlayersNameByIds(universe, lang, playerIds) {
 }
 
 export async function getPlayerPlanetsFromUniverse(universe, lang, playerId) {
-  const url = `https://s${universe}-${lang}.ogame.gameforge.com/api/universe.xml`;
-  const response = await fetch(url);
-  const xml = await response.text();
-  const result = await parser.parseStringPromise(xml);
-  const planets = result.universe.planet;
+  const planets = await fetchUniversePlanets(universe, lang);
   return planets.filter(planet => planet.$.player === playerId);
 }
 
